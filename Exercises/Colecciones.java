@@ -1,5 +1,6 @@
 package Exercises;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.HashMap;
@@ -9,7 +10,7 @@ public class Colecciones {
     ArrayList<String> cars ;
     String[] bikes;
     Set<String> bicicles;
-    HashMap<Integer, String> transport;
+    public HashMap<Integer, String> transport;
 
     public Colecciones(){
         this.cars = new ArrayList<String>();
@@ -41,6 +42,16 @@ public class Colecciones {
     public HashMap<Integer, String>  obtenerHash(){
         int length = cars.size() + bikes.length + bicicles.size();// obtener tamaño
         int count =1;
+        ArrayList<String> elementos = new ArrayList<String>(this.cars);
+        elementos.addAll(Arrays.asList(this.bikes));
+        elementos.addAll(this.bicicles);
+        this.transport.clear();
+        for (String elemento : elementos) {
+            if (elemento != null && !elemento.trim().isEmpty() && !this.transport.containsValue(elemento)) {
+                this.transport.put(count, elemento);
+                count++;
+            }
+        }
         //this.transport.forEach((key, value) -> System.out.println(key + " " + value)); //imprimir para pruebas
         return this.transport;
     }
